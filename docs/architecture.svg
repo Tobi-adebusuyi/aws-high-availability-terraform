@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="954" viewBox="0 0 1320 954" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif" fill="#122e49">
+  <title id="title">AWS application across two Availability Zones</title>
+  <desc id="desc">Clients reach an internet-facing Application Load Balancer on port 80 through an internet gateway. The load balancer spans two public subnets and forwards requests to private EC2 targets on port 8080. EC2 Auto Scaling maintains two to three servers. CloudWatch and SNS handle health alerts.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#126388"/>
+    </marker>
+    <g id="server" stroke="#964805" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-22" y="-22" width="44" height="44" rx="6"/>
+      <rect x="-11" y="-11" width="22" height="22" rx="1"/>
+      <path d="M-12 -29 v7 M0 -29 v7 M12 -29 v7 M-12 22 v7 M0 22 v7 M12 22 v7 M-29 -12 h7 M-29 0 h7 M-29 12 h7 M22 -12 h7 M22 0 h7 M22 12 h7"/>
+    </g>
+  </defs>
+  <rect width="1320" height="954" fill="#ffffff"/>
+  <g font-weight="bold" font-size="22">
+    <text x="34" y="52">AWS  /  us-east-1</text>
+    <text x="1286" y="52" text-anchor="end" font-weight="normal" fill="#4c6175">Baseline deployment</text>
+  </g>
+  <g transform="translate(559 38)" fill="none" stroke="#123750" stroke-width="2.6" stroke-linecap="round">
+    <rect x="-18" y="-12" width="36" height="24" rx="3"/><path d="M-23 17H23"/>
+  </g>
+  <text x="596" y="47" font-size="26" font-weight="bold">Internet client</text>
+  <rect x="32" y="114" width="1256" height="655" rx="21" fill="#f8fafc" stroke="#8097b0" stroke-width="2"/>
+  <text x="62" y="155" font-size="22" font-weight="bold">VPC  ·  10.20.0.0/16</text>
+  <g fill="none" stroke="#126388" stroke-width="4" marker-end="url(#head)">
+    <path d="M660 57 V88"/>
+  </g>
+  <rect x="515" y="91" width="290" height="46" rx="23" fill="#ffffff" stroke="#126388" stroke-width="2.5"/>
+  <text x="660" y="122" text-anchor="middle" font-size="23" font-weight="bold">Internet gateway</text>
+  <g font-size="24" font-weight="bold" text-anchor="middle">
+    <text x="352" y="196">us-east-1a</text>
+    <text x="968" y="196">us-east-1b</text>
+  </g>
+  <g stroke="#98c3dc" stroke-width="1.6" fill="#eaf5fc">
+    <rect x="62" y="213" width="580" height="205" rx="13"/>
+    <rect x="678" y="213" width="580" height="205" rx="13"/>
+  </g>
+  <g font-size="22" fill="#125e85">
+    <text x="88" y="253"><tspan font-weight="bold">Public A</tspan>  ·  10.20.1.0/24</text>
+    <text x="1232" y="253" text-anchor="end"><tspan font-weight="bold">Public B</tspan>  ·  10.20.2.0/24</text>
+  </g>
+  <path d="M660 138 V279" stroke="#126388" stroke-width="4" marker-end="url(#head)"/>
+  <text x="682" y="184" font-size="21" font-weight="bold" fill="#126388">HTTP 80</text>
+  <rect x="206" y="281" width="908" height="113" rx="13" fill="#143551"/>
+  <g stroke="#99ddf4" stroke-width="3" fill="none" transform="translate(265 339)">
+    <path d="M0 -13 V-2 H-21 V10 M0 -2 H21 V10 M0 -2 V10"/>
+    <circle cy="-21" r="8"/><circle cx="-21" cy="18" r="7"/><circle cy="18" r="7"/><circle cx="21" cy="18" r="7"/>
+  </g>
+  <g fill="#ffffff" font-size="26" font-weight="bold">
+    <text x="318" y="329">Application Load Balancer</text>
+    <text x="758" y="329">Target group</text>
+  </g>
+  <path d="M669 337 H725 M715 328 L725 337 L715 346" stroke="#99ddf4" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-size="22" fill="#d3ebfa">
+    <text x="318" y="364">HTTP listener on port 80</text>
+    <text x="758" y="364">GET /health expects 200</text>
+  </g>
+  <g stroke="#97c8be" stroke-width="1.6" fill="#e8f6f1">
+    <rect x="62" y="464" width="580" height="258" rx="13"/>
+    <rect x="678" y="464" width="580" height="258" rx="13"/>
+  </g>
+  <g font-size="22" fill="#106454">
+    <text x="88" y="504"><tspan font-weight="bold">Private A</tspan>  ·  10.20.11.0/24</text>
+    <text x="704" y="504"><tspan font-weight="bold">Private B</tspan>  ·  10.20.12.0/24</text>
+  </g>
+  <g fill="none" stroke="#126388" stroke-width="4" marker-end="url(#head)">
+    <path d="M455 394 V534"/><path d="M1071 394 V534"/>
+  </g>
+  <g font-size="21" fill="#126388" font-weight="bold">
+    <text x="432" y="449" text-anchor="end">HTTP 8080</text>
+    <text x="1048" y="449" text-anchor="end">HTTP 8080</text>
+  </g>
+  <g stroke="#afc6c4" stroke-width="1.7" fill="#ffffff">
+    <rect x="96" y="537" width="512" height="99" rx="10"/>
+    <rect x="712" y="537" width="512" height="99" rx="10"/>
+  </g>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#server" x="148" y="586"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#server" x="764" y="586"/>
+  <g font-size="24" font-weight="bold">
+    <text x="204" y="579">EC2 application server</text><text x="820" y="579">EC2 application server</text>
+  </g>
+  <g font-size="21" fill="#435c72">
+    <text x="204" y="611">t3.micro  ·  Amazon Linux 2023</text>
+    <text x="820" y="611">t3.micro  ·  Amazon Linux 2023</text>
+  </g>
+  <path d="M352 636 V662 M968 636 V662" stroke="#0e6758" stroke-width="3" stroke-dasharray="5 4"/>
+  <rect x="174" y="662" width="972" height="79" rx="12" fill="#0c5e52"/>
+  <text x="660" y="711" font-size="25" fill="white" text-anchor="middle"><tspan font-weight="bold">EC2 Auto Scaling</tspan>     ·     Minimum 2     ·     Initial 2     ·     Maximum 3</text>
+  <g stroke="#cad4df" stroke-width="2">
+    <path d="M660 808 V920"/>
+  </g>
+  <g fill="#183856" font-size="24" font-weight="bold">
+    <text x="53" y="831">CPU scaling</text>
+    <text x="696" y="831">CloudWatch health alarm</text>
+  </g>
+  <g font-size="22" fill="#36536b">
+    <text x="53" y="870">Target tracking adjusts capacity to keep</text>
+    <text x="53" y="902">average CPU utilization near 60%.</text>
+    <text x="696" y="870">SNS sends email if the minimum falls</text>
+    <text x="696" y="902">below 2 healthy targets in both 1-minute periods.</text>
+  </g>
+</svg>
