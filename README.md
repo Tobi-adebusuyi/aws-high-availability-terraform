@@ -1,10 +1,12 @@
-# A two-zone AWS application with Terraform
+# Multi-AZ web service on AWS with Terraform
 
-I built an HTTP service on private EC2 instances to test two questions. Could the service keep responding while AWS replaced a failed instance? Would the group add capacity under sustained CPU load and release it afterward?
+I deployed a web service on private EC2 instances across two Availability Zones. I tested recovery and CPU scaling separately.
 
-**What happened.** The surviving server handled requests during replacement, although two requests timed out. In a separate CPU test, the Auto Scaling group grew from two instances to three. All three passed load balancer health checks. When CPU usage dropped, the group reduced its desired capacity to two and began draining a target.
+- **Instance recovery.** I terminated one of two instances and kept sending requests through the load balancer. The other instance kept responding. Two requests timed out before the replacement’s hostname appeared in the responses.
+- **Scale-out from 2 to 3.** A timed workload drove average CPU to about 80%, above the 60% target. EC2 Auto Scaling launched a third instance. All three targets passed load balancer health checks.
+- **Scale-in.** When CPU usage fell, Auto Scaling reduced desired capacity from 3 to 2 and one target began draining connections.
 
-[See the test observations and verification commands](docs/validation.md)
+[View the test timeline and verification commands](docs/validation.md)
 
 ## Architecture
 
