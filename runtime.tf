@@ -1,4 +1,5 @@
 resource "aws_lb" "app" {
+  count              = var.enable_runtime ? 1 : 0
   name               = "project-1-alb"
   internal           = false
   load_balancer_type = "application"
@@ -18,6 +19,7 @@ resource "aws_lb" "app" {
 }
 
 resource "aws_lb_target_group" "app" {
+  count       = var.enable_runtime ? 1 : 0
   name        = "project-1-app-tg"
   port        = 8080
   protocol    = "HTTP"
@@ -41,19 +43,21 @@ resource "aws_lb_target_group" "app" {
 
 
 resource "aws_lb_listener" "http" {
-  load_balancer_arn = aws_lb.app.arn
+  count             = var.enable_runtime ? 1 : 0
+  load_balancer_arn = aws_lb.app[0].arn
   port              = 80
   protocol          = "HTTP"
 
   default_action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.app.arn
+    target_group_arn = aws_lb_target_group.app[0].arn
   }
 }
 
 
 resource "aws_autoscaling_group" "app" {
-  name = "project-1-app-asg"
+  count = var.enable_runtime ? 1 : 0
+  name  = "project-1-app-asg"
 
   min_size         = 2
   desired_capacity = 2
@@ -70,7 +74,7 @@ resource "aws_autoscaling_group" "app" {
     aws_subnet.private_b.id
   ]
 
-  target_group_arns = [aws_lb_target_group.app.arn]
+  target_group_arns = [aws_lb_target_group.app[0].arn]
 
   launch_template {
     id      = aws_launch_template.app.id
@@ -93,6 +97,7 @@ resource "aws_autoscaling_group" "app" {
 
 
 resource "aws_cloudwatch_metric_alarm" "low_healthy_hosts" {
+  count             = var.enable_runtime ? 1 : 0
   alarm_name        = "project-1-low-healthy-hosts"
   alarm_description = "Alert when fewer than two application servers are healthy"
 
@@ -107,8 +112,8 @@ resource "aws_cloudwatch_metric_alarm" "low_healthy_hosts" {
   treat_missing_data = "missing"
 
   dimensions = {
-    LoadBalancer = aws_lb.app.arn_suffix
-    TargetGroup  = aws_lb_target_group.app.arn_suffix
+    LoadBalancer = aws_lb.app[0].arn_suffix
+    TargetGroup  = aws_lb_target_group.app[0].arn_suffix
   }
 
   alarm_actions = [aws_sns_topic.alerts.arn]
@@ -121,8 +126,9 @@ resource "aws_cloudwatch_metric_alarm" "low_healthy_hosts" {
 }
 
 resource "aws_autoscaling_policy" "cpu" {
+  count                  = var.enable_runtime ? 1 : 0
   name                   = "project-1-cpu-scaling"
-  autoscaling_group_name = aws_autoscaling_group.app.name
+  autoscaling_group_name = aws_autoscaling_group.app[0].name
   policy_type            = "TargetTrackingScaling"
 
   target_tracking_configuration {
@@ -135,5 +141,5 @@ resource "aws_autoscaling_policy" "cpu" {
 }
 
 output "alb_dns_name" {
-  value = aws_lb.app.dns_name
-} 
+  value = var.enable_runtime ? aws_lb.app[0].dns_name : null
+}
